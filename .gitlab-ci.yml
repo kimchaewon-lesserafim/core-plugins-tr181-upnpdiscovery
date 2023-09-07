@@ -4,6 +4,9 @@ variables:
   PC_DOC_CHECK: "on"
   COMPONENT_EXTRA_TOOLS: "amxo-cg amxo-xml-to"
   PC_APT_FORCE_OVERWRITE: "on"
+  PC_CHECK_SAHOSS: "off"
+  PC_AUTO_OPENSOURCE: "on"
+  PC_SQUASH_COMMITS_OPENSOURCE: "on"
   BUILD_TARGET: tr181-upnp
 
 include:

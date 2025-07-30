@@ -87,12 +87,12 @@ static char* discovery_service_get_uuid_from_usn(amxd_object_t* service) {
     when_str_empty(usn, exit);
     when_false(strlen(usn) >= (strlen(UUID_LABEL) + UUID_LEN), exit);
     when_null(strstr(usn, UUID_LABEL), exit);
-    uuid = malloc(sizeof(*uuid) * (UUID_LEN + 1));
-    when_null(uuid, exit);
     when_null(strstr(usn, UUID_LABEL), exit);
     tmp = strstr(usn, UUID_LABEL) + strlen(UUID_LABEL);
     when_str_empty(tmp, exit);
     len = (strchr(tmp, ':') != NULL) ? (uint32_t) (strchr(tmp, ':') - tmp) : strlen(tmp);
+    uuid = malloc(sizeof(*uuid) * (len + 1));
+    when_null(uuid, exit);
     strncpy(uuid, tmp, len);
     uuid[len] = '\0';
 exit:

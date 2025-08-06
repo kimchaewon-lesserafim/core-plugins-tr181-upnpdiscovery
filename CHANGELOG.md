@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.9.3 - 2025-08-06(10:04:35 +0000)
+
+### Fixes
+
+- - [CHR30A][PRPL][4.1.6.34] Multiple core dumps seen
+
 ## Release v0.9.2 - 2025-08-05(13:19:39 +0000)
 
 ## Release v0.9.1 - 2025-07-30(07:03:31 +0000)

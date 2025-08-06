@@ -1,5 +1,5 @@
 variables:
-  PC_PACKAGE_DEPS: libamxb libamxc libamxd libamxm libamxo libamxp sah-lib-sahtrace-dev libnetmodel sah-lib-upnp-dev sah-lib-ipat-dev libtr181-hosts
+  PC_PACKAGE_DEPS: libamxb libamxc libamxd libamxm libamxo libamxp sah-lib-sahtrace-dev libnetmodel sah-lib-upnp-dev sah-lib-ipat-dev libtr181-hosts libcurl4
   TEST_DEPS: "libamxut amxb-dummy"
   PC_DOC_CHECK: "on"
   COMPONENT_EXTRA_TOOLS: "amxo-cg amxo-xml-to"

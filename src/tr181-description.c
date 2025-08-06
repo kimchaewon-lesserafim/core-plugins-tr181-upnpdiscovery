@@ -62,6 +62,7 @@
 
 #define _GNU_SOURCE
 
+#include <curl/curl.h>
 #include <upnp/upnp.h>
 #include <string.h>
 #include <stdlib.h>
@@ -115,6 +116,8 @@ static struct {const char* xml_mnemo; const char* dm_mnemo;} _translate_service[
 #define _NODE_FUNC_ARRAY_SIZE (sizeof(_node_func) / sizeof(*_node_func))
 #define _TRANSLATE_DEVICE_ARRAY_SIZE (sizeof(_translate_device) / sizeof(*_translate_device))
 #define _TRANSLATE_SERVICE_ARRAY_SIZE (sizeof(_translate_service) / sizeof(*_translate_service))
+
+#define CURL_TIMEOUT 2L
 
 static int upnp_description_create_device_description(const char* location) {
     int rv = -1;
@@ -239,6 +242,34 @@ static int upnp_description_parse_service(IXML_Node* node, UNUSED device_desc_t*
     return 0;
 }
 
+static int is_location_accessible(const char* location) {
+    int ret = -1;
+    CURL* curl = NULL;
+    CURLcode res = CURLE_COULDNT_CONNECT;
+
+    curl_global_init(CURL_GLOBAL_DEFAULT);
+    curl = curl_easy_init();
+
+    if(curl != NULL) {
+        curl_easy_setopt(curl, CURLOPT_URL, location);
+        curl_easy_setopt(curl, CURLOPT_FAILONERROR, 1L);
+        curl_easy_setopt(curl, CURLOPT_TIMEOUT, CURL_TIMEOUT);
+        curl_easy_setopt(curl, CURLOPT_CONNECTTIMEOUT, CURL_TIMEOUT);
+
+        res = curl_easy_perform(curl);
+
+        if(res == CURLE_OK) {
+            ret = 0;
+        } else {
+            SAH_TRACEZ_ERROR(ME, "curl_easy_perform error: %s", curl_easy_strerror(res));
+        }
+        curl_easy_cleanup(curl);
+    }
+    curl_global_cleanup();
+
+    return ret;
+}
+
 int parse_xmlnode(IXML_Node* node, device_desc_t* data) {
     uint32_t i = 0;
 
@@ -287,6 +318,7 @@ int upnp_description_update_from_location(const char* location) {
     amxc_string_init(&_parent_device, 0);
     when_str_empty_trace(location, exit, ERROR, "Location is empty");
     data.location = location;
+    when_true(is_location_accessible(data.location) != 0, exit);
     when_true(UpnpDownloadXmlDoc(data.location, &data.xmlDoc) != UPNP_E_SUCCESS, exit);
     upnp_description_extract_ipaddress(&data);
     data.device_desc = upnp_description_get_device_description(data.location);

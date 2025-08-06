@@ -38,6 +38,9 @@ endif
 LDFLAGS += $(STAGING_LIBDIR) -shared -fPIC
 LDFLAGS += -lamxb -lamxc -lamxd -lamxo -lamxp -lamxm -lsahtrace -lnetmodel -lupnp -lipat -ltr181-hosts
 
+CFLAGS += $(shell pkg-config --cflags libcurl)
+LDFLAGS += $(shell pkg-config --libs libcurl)
+
 # targets
 all: $(TARGET_SO) $(TARGET_A)
 

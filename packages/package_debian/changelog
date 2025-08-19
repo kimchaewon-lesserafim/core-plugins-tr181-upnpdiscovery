@@ -1,3 +1,9 @@
+tr181-upnpdiscovery (0.10.0) unstable; urgency=medium
+
+  * - [upnpdiscovery] UPnPDiscovery plugin makes ubus-cli hang
+
+ -- SAH bot <sahbot@softathome.com>  Tue, 19 Aug 2025 08:51:53 +0000
+
 tr181-upnpdiscovery (0.9.3) unstable; urgency=medium
 
   * - [CHR30A][PRPL][4.1.6.34] Multiple core dumps seen

@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.10.0 - 2025-08-19(08:51:53 +0000)
+
+### Other
+
+- - [upnpdiscovery] UPnPDiscovery plugin makes ubus-cli hang
+
 ## Release v0.9.3 - 2025-08-06(10:04:35 +0000)
 
 ### Fixes
